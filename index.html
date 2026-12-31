@@ -305,5 +305,305 @@ document.getElementById("year").textContent = new Date().getFullYear();
     Zobacz produkt na Amazon
   </a>
 </section>
+
+<!-- EUROSTYLE - 100 PRODUCT COLLECTION -->
+<section id="euro-products">
+  <style>
+    #euro-products {
+      background: #f7f5ef;
+      color: #183b2d;
+      padding: 38px 16px;
+      font-family: Arial, sans-serif;
+    }
+    #euro-products .ep-wrap {
+      max-width: 1150px;
+      margin: auto;
+    }
+    #euro-products h2, #euro-products h3 {
+      font-family: Georgia, serif;
+      text-align: center;
+    }
+    #euro-products h2 {
+      font-size: 32px;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+    #euro-products .ep-intro {
+      text-align: center;
+      color: #68766d;
+      margin-bottom: 28px;
+    }
+    #euro-products .ep-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 20px 0 30px;
+    }
+    #euro-products button {
+      background: #183b2d;
+      color: #fff;
+      border: 1px solid #b99a55;
+      border-radius: 22px;
+      padding: 10px 17px;
+      cursor: pointer;
+    }
+    #euro-products button.active {
+      background: #b99a55;
+      color: #172e24;
+    }
+    #euro-products .ep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 17px;
+    }
+    #euro-products .ep-card {
+      background: #fff;
+      border: 1px solid #e5dfd0;
+      border-radius: 10px;
+      padding: 19px;
+      display: flex;
+      flex-direction: column;
+      min-height: 175px;
+    }
+    #euro-products .ep-number {
+      color: #a58a4d;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+    #euro-products .ep-card h3 {
+      font-size: 19px;
+      text-align: left;
+      line-height: 1.35;
+      margin: 12px 0 8px;
+    }
+    #euro-products .ep-category {
+      color: #78847b;
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+    #euro-products .ep-link {
+      display: block;
+      text-align: center;
+      background: #183b2d;
+      color: white;
+      padding: 11px;
+      border-radius: 5px;
+      text-decoration: none;
+      margin-top: auto;
+      font-size: 13px;
+    }
+    #euro-products .ep-link:hover {
+      background: #b99a55;
+      color: #183b2d;
+    }
+    #euro-products .ep-disclosure {
+      font-size: 12px;
+      color: #68766d;
+      text-align: center;
+      margin: 28px auto 0;
+      max-width: 750px;
+      line-height: 1.6;
+    }
+  </style>
+
+  <div class="ep-wrap">
+    <h2>EUROSTYLE</h2>
+    <p class="ep-intro">DISCOVER THE BEST OF EUROPE</p>
+    <h3>Our Selected Products</h3>
+
+    <div class="ep-filters" id="ep-filters">
+      <button class="active" data-filter="all">All Products</button>
+      <button data-filter="home">Home & Living</button>
+      <button data-filter="style">Style & Accessories</button>
+      <button data-filter="beauty">Beauty & Care</button>
+      <button data-filter="gadgets">Gadgets</button>
+    </div>
+
+    <div class="ep-grid" id="ep-grid"></div>
+
+    <p class="ep-disclosure">
+      EUROSTYLE may earn a commission from qualifying purchases
+      made through affiliate links. Product availability and prices
+      are determined by the retailer.
+    </p>
+  </div>
+
+  <script>
+    const euroProducts = [
+      // HOME & LIVING - 25
+      ["De'Longhi EcoDecalk","home"],
+      ["Stanley Quencher H2.0","home"],
+      ["JURA Claris Smart+ Filter","home"],
+      ["Philips Fabric Shaver","home"],
+      ["Cosori Air Fryer","home"],
+      ["Ninja Foodi Dual Zone Air Fryer","home"],
+      ["Philips 2200 Coffee Machine","home"],
+      ["Levoit Core 300S Air Purifier","home"],
+      ["Roborock Qrevo S Pro","home"],
+      ["Dreame Robot Vacuum Cleaner","home"],
+      ["Jacobson Jersey Fitted Sheet","home"],
+      ["Utopia Bedding Fitted Sheet","home"],
+      ["Stanley Quencher Carry-All","home"],
+      ["The Carpet Relax Rug","home"],
+      ["Reisenthel Carrybag","home"],
+      ["Mepal Ellipse Lunch Pot","home"],
+      ["EMSA Travel Mug","home"],
+      ["Philips AquaClean Filter","home"],
+      ["Bedsure Hoodie Blanket","home"],
+      ["Swiffer Duster Refills","home"],
+      ["De'Longhi Coffee Descaler","home"],
+      ["Bosch Cordless Vacuum Cleaner","home"],
+      ["Ninja Blender","home"],
+      ["Tefal Non-Stick Pan Set","home"],
+      ["IKEA Style Storage Organizer","home"],
+
+      // STYLE & ACCESSORIES - 25
+      ["Calvin Klein Men's Boxer Pack","style"],
+      ["adidas Cushioned Crew Socks","style"],
+      ["Dedoles Colourful Socks","style"],
+      ["reisenthel Carrybag","style"],
+      ["Tommy Hilfiger Men's Wallet","style"],
+      ["PUMA Everyday Basic T-Shirt","style"],
+      ["Levi's 501 Jeans","style"],
+      ["adidas Samba Shoes","style"],
+      ["Nike Air Force 1","style"],
+      ["New Balance 574 Sneakers","style"],
+      ["Fossil Women's Watch","style"],
+      ["Casio Vintage Watch","style"],
+      ["Ray-Ban Aviator Sunglasses","style"],
+      ["Hugo Boss Men's Belt","style"],
+      ["Eastpak Padded Backpack","style"],
+      ["Samsonite Cabin Suitcase","style"],
+      ["Guess Shoulder Bag","style"],
+      ["Michael Kors Card Holder","style"],
+      ["Under Armour Sports Shirt","style"],
+      ["The North Face Backpack","style"],
+      ["Puma Sports Bag","style"],
+      ["Skechers Walking Shoes","style"],
+      ["Vans Old Skool Shoes","style"],
+      ["Lacoste Polo Shirt","style"],
+      ["Fjallraven Kanken Backpack","style"],
+
+      // BEAUTY & CARE - 25
+      ["Oral-B iO Replacement Heads","beauty"],
+      ["Philips OneBlade 360","beauty"],
+      ["Maybelline Sky High Mascara","beauty"],
+      ["BIODANCE Sea Kelp Mask","beauty"],
+      ["The Ordinary Niacinamide 10%","beauty"],
+      ["Rituals Sakura Gift Set","beauty"],
+      ["Lattafa Khamrah Perfume","beauty"],
+      ["Philips Sonicare Brush Heads","beauty"],
+      ["Braun Silk-expert Pro 5 IPL","beauty"],
+      ["Beurer MG 99 Massage Gun","beauty"],
+      ["NIVEA Soft Cream","beauty"],
+      ["CeraVe Moisturising Cream","beauty"],
+      ["La Roche-Posay Cicaplast Baume","beauty"],
+      ["L'Oréal Paris Telescopic Mascara","beauty"],
+      ["Garnier Micellar Water","beauty"],
+      ["COSRX Snail Mucin Essence","beauty"],
+      ["NYX Butter Gloss","beauty"],
+      ["Olaplex No.3 Hair Perfector","beauty"],
+      ["Remington Hair Dryer","beauty"],
+      ["Dyson Airwrap","beauty"],
+      ["Revlon One-Step Hair Dryer Brush","beauty"],
+      ["Gillette Fusion5 Razor","beauty"],
+      ["Oral-B iO Electric Toothbrush","beauty"],
+      ["Philips Lumea IPL","beauty"],
+      ["Sol de Janeiro Brazilian Bum Bum Cream","beauty"],
+
+      // GADGETS - 25
+      ["Apple AirPods Pro 3","gadgets"],
+      ["PlayStation 5 Pro","gadgets"],
+      ["Nintendo Switch 2","gadgets"],
+      ["Apple iPad A16","gadgets"],
+      ["Apple MacBook Air 15","gadgets"],
+      ["Apple iPhone 17","gadgets"],
+      ["Samsung Galaxy Smartphone","gadgets"],
+      ["Xiaomi Redmi Note Smartphone","gadgets"],
+      ["Xiaomi TV F Pro 75","gadgets"],
+      ["Samsung OLED TV","gadgets"],
+      ["Acer EK241YG Monitor","gadgets"],
+      ["Samsung 9100 PRO SSD","gadgets"],
+      ["Corsair Vengeance LPX RAM 32GB","gadgets"],
+      ["ASUS Radeon RX 9070 XT","gadgets"],
+      ["TP-Link Tapo C200 Camera","gadgets"],
+      ["AcclaFit Smartwatch","gadgets"],
+      ["Apple Watch","gadgets"],
+      ["Garmin Fitness Watch","gadgets"],
+      ["Mini Projector","gadgets"],
+      ["Logitech MX Master Mouse","gadgets"],
+      ["Anker Power Bank","gadgets"],
+      ["JBL Bluetooth Speaker","gadgets"],
+      ["Kindle Paperwhite","gadgets"],
+      ["Samsung Galaxy Buds","gadgets"],
+      ["HP 305 Printer Cartridge","gadgets"]
+    ];
+
+    const grid = document.getElementById("ep-grid");
+    const filters = document.getElementById("ep-filters");
+
+    const categoryNames = {
+      home: "Home & Living",
+      style: "Style & Accessories",
+      beauty: "Beauty & Care",
+      gadgets: "Gadgets"
+    };
+
+    function renderProducts(filter = "all") {
+      grid.innerHTML = "";
+
+      euroProducts.forEach((product, index) => {
+        const name = product[0];
+        const category = product[1];
+
+        if (filter !== "all" && category !== filter) return;
+
+        const searchUrl =
+          "https://www.amazon.de/s?k=" + encodeURIComponent(name);
+
+        const card = document.createElement("article");
+        card.className = "ep-card";
+
+        const number = document.createElement("span");
+        number.className = "ep-number";
+        number.textContent = "EUROSTYLE  /  " +
+          String(index + 1).padStart(2, "0");
+
+        const title = document.createElement("h3");
+        title.textContent = name;
+
+        const label = document.createElement("span");
+        label.className = "ep-category";
+        label.textContent = categoryNames[category];
+
+        const link = document.createElement("a");
+        link.className = "ep-link";
+        link.href = searchUrl;
+        link.target = "_blank";
+        link.rel = "nofollow sponsored noopener";
+        link.textContent = "Find on Amazon";
+
+        card.append(number, title, label, link);
+        grid.appendChild(card);
+      });
+    }
+
+    filters.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+
+      filters.querySelectorAll("button").forEach(item =>
+        item.classList.remove("active")
+      );
+      button.classList.add("active");
+      renderProducts(button.dataset.filter);
+    });
+
+    renderProducts();
+  </script>
+</section>
+<!-- END EUROSTYLE PRODUCT COLLECTION -->
+
 </body>
 </html>
