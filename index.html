@@ -560,7 +560,10 @@ document.getElementById("year").textContent = new Date().getFullYear();
         if (filter !== "all" && category !== filter) return;
 
         const searchUrl =
-          "https://www.amazon.de/s?k=" + encodeURIComponent(name);
+  "https://www.amazon.de/s?k=" +
+  encodeURIComponent(name) +
+  "&tag=eurostyle21-21";
+  
 
         const card = document.createElement("article");
         card.className = "ep-card";
