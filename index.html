@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183c32">
+<meta name="google-site-verification" content="rN2tGmrjQVFS9TI28cCgrzyvbB3fB_tATtfb4al8fOk">
+<meta name="description" content="EUROSTYLE - Discover carefully selected products for your home, style, beauty and everyday life.">
+<title>EUROSTYLE | Discover the Best of Europe</title>
+
+<style>
+:root{
+  --green:#183c32;
+  --green2:#285647;
+  --gold:#c5a66a;
+  --cream:#f7f4ed;
+  --white:#fff;
+  --text:#25332d;
+  --muted:#758078;
+  --border:#e7e3d9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--cream);
+  color:var(--text);
+}
+header{
+  background:var(--green);
+  color:white;
+  padding:20px 5%;
+}
+.header-inner{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo{
+  font-family:Georgia,serif;
+  font-size:30px;
+  letter-spacing:4px;
+  color:var(--gold);
+}
+.tagline{
+  font-size:10px;
+  letter-spacing:3px;
+  margin-top:6px;
+}
+select,input,button{font:inherit}
+.language{
+  background:#fff;
+  color:var(--green);
+  border:0;
+  border-radius:6px;
+  padding:10px;
+}
+.hero{
+  background:linear-gradient(120deg,#183c32,#315c49);
+  color:white;
+  text-align:center;
+  padding:75px 20px;
+}
+.hero h1{
+  font-family:Georgia,serif;
+  font-size:clamp(32px,6vw,58px);
+  font-weight:normal;
+  margin:0 0 15px;
+}
+.hero p{
+  max-width:650px;
+  margin:0 auto;
+  color:#e6e8df;
+  line-height:1.7;
+}
+.gold-line{
+  width:65px;
+  height:2px;
+  background:var(--gold);
+  margin:25px auto;
+}
+main{
+  max-width:1200px;
+  margin:auto;
+  padding:35px 18px 70px;
+}
+.section-heading{text-align:center;margin:15px 0 30px}
+.section-heading h2{
+  font-family:Georgia,serif;
+  font-size:32px;
+  font-weight:normal;
+  color:var(--green);
+}
+.section-heading p{color:var(--muted)}
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin:25px 0;
+}
+.filter{
+  border:1px solid var(--green);
+  color:var(--green);
+  background:transparent;
+  border-radius:30px;
+  padding:10px 17px;
+  cursor:pointer;
+}
+.filter.active,.filter:hover{
+  background:var(--green);
+  color:white;
+}
+.search-wrap{
+  max-width:500px;
+  margin:25px auto 35px;
+}
+.search-wrap input{
+  width:100%;
+  padding:14px 17px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:white;
+  outline-color:var(--gold);
+}
+.product-count{
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  margin:15px 0;
+}
+.products{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+}
+.product{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  transition:transform .2s,box-shadow .2s;
+}
+.product:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 22px #183c3214;
+}
+.product-art{
+  min-height:125px;
+  background:linear-gradient(135deg,#e9e5d9,#f8f5ed);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:42px;
+}
+.product-info{
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+.category-label{
+  color:#9b8050;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:1.3px;
+  margin-bottom:9px;
+}
+.product h3{
+  font-family:Georgia,serif;
+  font-size:17px;
+  font-weight:normal;
+  line-height:1.35;
+  margin:0 0 15px;
+  flex:1;
+}
+.amazon-button{
+  display:block;
+  text-align:center;
+  text-decoration:none;
+  background:var(--green);
+  color:white;
+  padding:11px 8px;
+  border-radius:5px;
+  font-size:12px;
+  letter-spacing:.3px;
+}
+.amazon-button:hover{background:var(--green2)}
+.no-results{
+  grid-column:1/-1;
+  text-align:center;
+  padding:40px;
+  color:var(--muted);
+}
+.disclosure{
+  background:#eee9dd;
+  border-left:3px solid var(--gold);
+  padding:17px;
+  margin:35px 0;
+  font-size:12px;
+  line-height:1.7;
+  color:#555d55;
+}
+footer{
+  background:var(--green);
+  color:#e9e9df;
+  text-align:center;
+  padding:30px 15px;
+  font-size:12px;
+  line-height:1.8;
+}
+footer .footer-logo{
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:22px;
+  letter-spacing:3px;
+  margin-bottom:8px;
+}
+@media(max-width:900px){
+  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  header{padding:16px}
+  .header-inner{align-items:flex-start}
+  .logo{font-size:23px;letter-spacing:3px}
+  .tagline{font-size:8px;letter-spacing:2px}
+  .language{max-width:112px;padding:9px 5px;font-size:12px}
+  .hero{padding:55px 18px}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .product-art{min-height:100px;font-size:34px}
+  .product-info{padding:11px}
+  .product h3{font-size:15px}
+  .amazon-button{font-size:11px;padding:10px 5px}
+  main{padding-left:12px;padding-right:12px}
+}
+@media(max-width:350px){
+  .products{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="logo">EUROSTYLE</div>
+      <div class="tagline">DISCOVER THE BEST OF EUROPE</div>
+    </div>
+    <select class="language" id="language" aria-label="Select language">
+      <option value="en">English</option>
+      <option value="pl">Polski</option>
+      <option value="de">Deutsch</option>
+      <option value="fr">Français</option>
+      <option value="it">Italiano</option>
+      <option value="es">Español</option>
+      <option value="nl">Nederlands</option>
+    </select>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 id="heroTitle">Discover Your Style</h1>
+  <div class="gold-line"></div>
+  <p id="heroText">
+    Explore carefully selected ideas for your home, personal style,
+    beauty routine and everyday technology.
+  </p>
+</section>
+
+<main>
+  <div class="section-heading">
+    <h2 id="collectionTitle">Our Collection</h2>
+    <p id="collectionText">A selection of products worth discovering.</p>
+  </div>
+
+  <div class="controls" id="filters">
+    <button class="filter active" data-filter="all" id="allBtn">All Products</button>
+    <button class="filter" data-filter="home" id="homeBtn">Home & Living</button>
+    <button class="filter" data-filter="style" id="styleBtn">Style & Accessories</button>
+    <button class="filter" data-filter="beauty" id="beautyBtn">Beauty & Care</button>
+    <button class="filter" data-filter="gadgets" id="gadgetsBtn">Gadgets</button>
+  </div>
+
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search products..." aria-label="Search products">
+  </div>
+
+  <div class="product-count" id="productCount"></div>
+  <section class="products" id="products" aria-live="polite"></section>
+
+  <div class="disclosure" id="disclosure">
+    <strong>Affiliate Disclosure:</strong>
+    As an Amazon Associate I earn from qualifying purchases.
+    Product prices and availability may change. Please check the current
+    price and details on Amazon before purchasing. Product links may lead
+    to Amazon search results rather than a specific product listing.
+  </div>
+</main>
+
+<footer>
+  <div class="footer-logo">EUROSTYLE</div>
+  <div id="footerText">Discover the Best of Europe</div>
+  <div>© <span id="year"></span> EUROSTYLE. All rights reserved.</div>
+</footer>
+
+<script>
+"use strict";
+
+const AMAZON_TAG = "eurostyle21-21";
+
+const translations = {
+  en:{
+    heroTitle:"Discover Your Style",
+    heroText:"Explore carefully selected ideas for your home, personal style, beauty routine and everyday technology.",
+    collectionTitle:"Our Collection",
+    collectionText:"A selection of products worth discovering.",
+    all:"All Products",home:"Home & Living",style:"Style & Accessories",
+    beauty:"Beauty & Care",gadgets:"Gadgets",
+    search:"Search products...",view:"View on Amazon",
+    disclosure:"As an Amazon Associate I earn from qualifying purchases. Product prices and availability may change. Please check the current price and details on Amazon before purchasing. Product links may lead to Amazon search results rather than a specific product listing.",
+    footer:"Discover the Best of Europe",
+    noResults:"No products found."
+  },
+  pl:{
+    heroTitle:"Odkryj swój styl",
+    heroText:"Odkryj starannie wybrane produkty do domu, stylu, pielęgnacji i codziennej technologii.",
+    collectionTitle:"Nasza kolekcja",
+    collectionText:"Wybrane produkty warte odkrycia.",
+    all:"Wszystkie produkty",home:"Dom i wnętrza",style:"Styl i akcesoria",
+    beauty:"Uroda i pielęgnacja",gadgets:"Gadżety",
+    search:"Szukaj produktów...",view:"Zobacz na Amazon",
+    disclosure:"Jako uczestnik programu Amazon Associates zarabiam na kwalifikujących się zakupach. Ceny i dostępność produktów mogą się zmieniać. Przed zakupem sprawdź aktualną cenę i szczegóły na Amazon. Linki mogą prowadzić do wyników wyszukiwania, a nie do konkretnej oferty produktu.",
+    footer:"Odkryj to, co najlepsze w Europie",
+    noResults:"Nie znaleziono produktów."
+  },
+  de:{
+    heroTitle:"Entdecke deinen Stil",
+    heroText:"Entdecke sorgfältig ausgewählte Produkte für dein Zuhause, deinen Stil, deine Pflege und Alltagstechnologie.",
+    collectionTitle:"Unsere Kollektion",
+    collectionText:"Eine Auswahl interessanter Produkte.",
+    all:"Alle Produkte",home:"Wohnen",style:"Stil & Accessoires",
+    beauty:"Beauty & Pflege",gadgets:"Technik",
+    search:"Produkte suchen...",view:"Auf Amazon ansehen",
+    disclosure:"Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Preise und Verfügbarkeit können sich ändern. Bitte prüfe vor dem Kauf die aktuellen Angaben auf Amazon. Produktlinks können zu Suchergebnissen statt zu einem bestimmten Angebot führen.",
+    footer:"Entdecke das Beste aus Europa",
+    noResults:"Keine Produkte gefunden."
+  },
+  fr:{
+    heroTitle:"Découvrez votre style",
+    heroText:"Découvrez une sélection de produits pour votre maison, votre style, vos soins et votre quotidien.",
+    collectionTitle:"Notre collection",
+    collectionText:"Une sélection de produits à découvrir.",
+    all:"Tous les produits",home:"Maison",style:"Style et accessoires",
+    beauty:"Beauté et soins",gadgets:"Gadgets",
+    search:"Rechercher des produits...",view:"Voir sur Amazon",
+    disclosure:"En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Les prix et disponibilités peuvent changer. Vérifiez les informations actuelles sur Amazon avant tout achat. Les liens peuvent mener à des résultats de recherche plutôt qu'à une fiche produit précise.",
+    footer:"Découvrez le meilleur de l'Europe",
+    noResults:"Aucun produit trouvé."
+  },
+  it:{
+    heroTitle:"Scopri il tuo stile",
+    heroText:"Scopri una selezione di prodotti per la casa, lo stile, la cura personale e la tecnologia.",
+    collectionTitle:"La nostra collezione",
+    collectionText:"Una selezione di prodotti da scoprire.",
+    all:"Tutti i prodotti",home:"Casa e arredamento",style:"Stile e accessori",
+    beauty:"Bellezza e cura",gadgets:"Gadget",
+    search:"Cerca prodotti...",view:"Vedi su Amazon",
+    disclosure:"In qualità di affiliato Amazon, guadagno dagli acquisti idonei. Prezzi e disponibilità possono cambiare. Controlla le informazioni aggiornate su Amazon prima dell'acquisto. I link possono portare ai risultati di ricerca e non a una specifica scheda prodotto.",
+    footer:"Scopri il meglio d'Europa",
+    noResults:"Nessun prodotto trovato."
+  },
+  es:{
+    heroTitle:"Descubre tu estilo",
+    heroText:"Descubre productos seleccionados para tu hogar, estilo personal, cuidado y tecnología diaria.",
+    collectionTitle:"Nuestra colección",
+    collectionText:"Una selección de productos que merece la pena descubrir.",
+    all:"Todos los productos",home:"Hogar",style:"Estilo y accesorios",
+    beauty:"Belleza y cuidado",gadgets:"Gadgets",
+    search:"Buscar productos...",view:"Ver en Amazon",
+    disclosure:"Como asociado de Amazon, obtengo ingresos por las compras que cumplen los requisitos. Los precios y la disponibilidad pueden cambiar. Comprueba los datos actuales en Amazon antes de comprar. Los enlaces pueden dirigir a resultados de búsqueda y no a una ficha de producto específica.",
+    footer:"Descubre lo mejor de Europa",
+    noResults:"No se encontraron productos."
+  },
+  nl:{
+    heroTitle:"Ontdek jouw stijl",
+    heroText:"Ontdek zorgvuldig geselecteerde producten voor je huis, persoonlijke stijl, verzorging en dagelijkse technologie.",
+    collectionTitle:"Onze collectie",
+    collectionText:"Een selectie producten om te ontdekken.",
+    all:"Alle producten",home:"Wonen",style:"Stijl en accessoires",
+    beauty:"Beauty en verzorging",gadgets:"Gadgets",
+    search:"Producten zoeken...",view:"Bekijk op Amazon",
+    disclosure:"Als Amazon-partner verdien ik aan in aanmerking komende aankopen. Prijzen en beschikbaarheid kunnen veranderen. Controleer de actuele informatie op Amazon voordat je iets koopt. Links kunnen naar zoekresultaten leiden in plaats van naar een specifieke productpagina.",
+    footer:"Ontdek het beste van Europa",
+    noResults:"Geen producten gevonden."
+  }
+};
+
+/*
+  100 product searches.
+  These are search terms, not claims of specific stock or prices.
+*/
+
+const products = [
+/* HOME & LIVING - 25 */
+{n:"Elegant Ceramic Vase",c:"home",e:"🏺",q:"elegant ceramic vase home decor"},
+{n:"Luxury Decorative Cushion",c:"home",e:"🛋️",q:"luxury decorative cushion"},
+{n:"Modern Table Lamp",c:"home",e:"💡",q:"modern elegant table lamp"},
+{n:"Minimalist Wall Clock",c:"home",e:"🕰️",q:"minimalist wall clock"},
+{n:"Premium Bedding Set",c:"home",e:"🛏️",q:"premium cotton bedding set"},
+{n:"Luxury Throw Blanket",c:"home",e:"🧶",q:"luxury soft throw blanket"},
+{n:"Scented Home Candle",c:"home",e:"🕯️",q:"premium scented candle home"},
+{n:"Modern Coffee Table Tray",c:"home",e:"☕",q:"modern decorative coffee table tray"},
+{n:"Bathroom Accessories Set",c:"home",e:"🧴",q:"luxury bathroom accessories set"},
+{n:"Elegant Dinnerware Set",c:"home",e:"🍽️",q:"elegant ceramic dinnerware set"},
+{n:"Glass Water Carafe",c:"home",e:"🥛",q:"elegant glass water carafe"},
+{n:"Decorative Mirror",c:"home",e:"🪞",q:"modern decorative wall mirror"},
+{n:"Luxury Bath Towel Set",c:"home",e:"🧖",q:"luxury cotton bath towel set"},
+{n:"Indoor Plant Planter",c:"home",e:"🪴",q:"modern indoor plant planter"},
+{n:"Storage Basket Set",c:"home",e:"🧺",q:"decorative storage basket set"},
+{n:"Modern Bookshelf Decor",c:"home",e:"📚",q:"modern bookshelf decor accessories"},
+{n:"Kitchen Knife Set",c:"home",e:"🔪",q:"premium kitchen knife set"},
+{n:"Non Stick Cookware Set",c:"home",e:"🍳",q:"non stick cookware set"},
+{n:"Espresso Coffee Maker",c:"home",e:"☕",q:"espresso coffee maker"},
+{n:"Electric Milk Frother",c:"home",e:"🥛",q:"electric milk frother"},
+{n:"Luxury Cutlery Set",c:"home",e:"🍴",q:"stainless steel luxury cutlery set"},
+{n:"Decorative Wall Art",c:"home",e:"🖼️",q:"modern abstract wall art decor"},
+{n:"Essential Oil Diffuser",c:"home",e:"🌿",q:"ultrasonic essential oil diffuser"},
+{n:"Premium Door Mat",c:"home",e:"🏡",q:"premium modern entrance door mat"},
+{n:"Modern Laundry Hamper",c:"home",e:"🧺",q:"modern laundry hamper basket"},
+
+/* STYLE & ACCESSORIES - 25 */
+{n:"Classic Leather Wallet",c:"style",e:"👛",q:"classic leather wallet"},
+{n:"Minimalist Wrist Watch",c:"style",e:"⌚",q:"minimalist elegant wrist watch"},
+{n:"Designer Style Sunglasses",c:"style",e:"🕶️",q:"classic fashion sunglasses"},
+{n:"Leather Crossbody Bag",c:"style",e:"👜",q:"women leather crossbody bag"},
+{n:"Elegant Evening Bag",c:"style",e:"👝",q:"elegant evening clutch bag"},
+{n:"Premium Leather Belt",c:"style",e:"🟤",q:"genuine leather belt"},
+{n:"Classic Silk Scarf",c:"style",e:"🧣",q:"silk scarf classic fashion"},
+{n:"Stainless Steel Bracelet",c:"style",e:"📿",q:"stainless steel elegant bracelet"},
+{n:"Minimalist Necklace",c:"style",e:"📿",q:"minimalist necklace women"},
+{n:"Classic Hoop Earrings",c:"style",e:"💎",q:"classic hoop earrings"},
+{n:"Travel Jewellery Box",c:"style",e:"💍",q:"travel jewellery organizer box"},
+{n:"Leather Card Holder",c:"style",e:"💳",q:"slim leather card holder"},
+{n:"Premium Backpack",c:"style",e:"🎒",q:"premium minimalist backpack"},
+{n:"Elegant Business Bag",c:"style",e:"💼",q:"elegant business laptop bag"},
+{n:"Winter Cashmere Style Scarf",c:"style",e:"🧣",q:"soft cashmere style winter scarf"},
+{n:"Classic Baseball Cap",c:"style",e:"🧢",q:"classic cotton baseball cap"},
+{n:"Leather Gloves",c:"style",e:"🧤",q:"elegant leather gloves"},
+{n:"Travel Toiletry Bag",c:"style",e:"🧳",q:"premium travel toiletry bag"},
+{n:"Cabin Travel Suitcase",c:"style",e:"🧳",q:"lightweight cabin travel suitcase"},
+{n:"Polarized Sunglasses",c:"style",e:"🕶️",q:"polarized sunglasses classic"},
+{n:"Elegant Hair Accessories",c:"style",e:"🎀",q:"elegant hair accessories set"},
+{n:"Men's Leather Bracelet",c:"style",e:"📿",q:"mens leather bracelet"},
+{n:"Women's Everyday Tote Bag",c:"style",e:"👜",q:"everyday elegant tote bag"},
+{n:"Automatic Wrist Watch",c:"style",e:"⌚",q:"automatic mechanical wrist watch"},
+{n:"Premium Travel Organizer",c:"style",e:"🧳",q:"premium travel organizer accessories"},
+
+/* BEAUTY & CARE - 25 */
+{n:"Facial Cleansing Brush",c:"beauty",e:"🧖",q:"electric facial cleansing brush"},
+{n:"LED Beauty Mirror",c:"beauty",e:"🪞",q:"LED makeup mirror"},
+{n:"Luxury Makeup Brush Set",c:"beauty",e:"💄",q:"professional makeup brush set"},
+{n:"Hair Styling Tool",c:"beauty",e:"💇",q:"professional hair styling tool"},
+{n:"Ceramic Hair Straightener",c:"beauty",e:"💇",q:"ceramic hair straightener"},
+{n:"Professional Hair Dryer",c:"beauty",e:"🌬️",q:"professional ionic hair dryer"},
+{n:"Electric Facial Massager",c:"beauty",e:"✨",q:"electric facial massager"},
+{n:"Skincare Fridge",c:"beauty",e:"❄️",q:"mini skincare beauty fridge"},
+{n:"Reusable Makeup Remover Pads",c:"beauty",e:"🌸",q:"reusable makeup remover pads"},
+{n:"Manicure Nail Kit",c:"beauty",e:"💅",q:"professional manicure nail kit"},
+{n:"Electric Nail File",c:"beauty",e:"💅",q:"electric nail drill file"},
+{n:"Makeup Organizer",c:"beauty",e:"🧴",q:"acrylic makeup organizer"},
+{n:"Perfume Atomizer",c:"beauty",e:"🌹",q:"refillable perfume atomizer"},
+{n:"Body Massage Brush",c:"beauty",e:"🧴",q:"body massage brush"},
+{n:"Silk Sleep Mask",c:"beauty",e:"😴",q:"silk sleep eye mask"},
+{n:"Satin Hair Bonnet",c:"beauty",e:"🎀",q:"satin hair bonnet"},
+{n:"Facial Ice Roller",c:"beauty",e:"🧊",q:"facial ice roller"},
+{n:"Electric Toothbrush",c:"beauty",e:"🪥",q:"electric sonic toothbrush"},
+{n:"Water Flosser",c:"beauty",e:"💧",q:"cordless water flosser"},
+{n:"Shower Hair Brush",c:"beauty",e:"🪮",q:"detangling shower hair brush"},
+{n:"Luxury Cosmetic Bag",c:"beauty",e:"👝",q:"luxury cosmetic makeup bag"},
+{n:"Foot Spa Massager",c:"beauty",e:"🦶",q:"electric foot spa massager"},
+{n:"Heated Eye Mask",c:"beauty",e:"😌",q:"heated eye mask relaxation"},
+{n:"Hair Scalp Massager",c:"beauty",e:"💆",q:"silicone scalp massager"},
+{n:"Makeup Travel Case",c:"beauty",e:"🧳",q:"professional makeup travel case"},
+
+/* GADGETS - 25 */
+{n:"Wireless Bluetooth Earbuds",c:"gadgets",e:"🎧",q:"wireless bluetooth earbuds"},
+{n:"Smart Watch",c:"gadgets",e:"⌚",q:"smart watch fitness tracker"},
+{n:"Wireless Charging Station",c:"gadgets",e:"🔋",q:"3 in 1 wireless charging station"},
+{n:"Portable Bluetooth Speaker",c:"gadgets",e:"🔊",q:"portable bluetooth speaker"},
+{n:"Power Bank",c:"gadgets",e:"🔋",q:"fast charging power bank"},
+{n:"Smart Home LED Lights",c:"gadgets",e:"💡",q:"smart home LED light bulbs"},
+{n:"Mini Projector",c:"gadgets",e:"📽️",q:"portable mini projector"},
+{n:"4K Action Camera",c:"gadgets",e:"📷",q:"4k action camera"},
+{n:"Phone Tripod",c:"gadgets",e:"📱",q:"adjustable smartphone tripod"},
+{n:"Wireless Keyboard",c:"gadgets",e:"⌨️",q:"wireless keyboard slim"},
+{n:"Ergonomic Wireless Mouse",c:"gadgets",e:"🖱️",q:"ergonomic wireless mouse"},
+{n:"Laptop Stand",c:"gadgets",e:"💻",q:"adjustable aluminum laptop stand"},
+{n:"USB C Hub",c:"gadgets",e:"🔌",q:"USB C hub multiport adapter"},
+{n:"Digital Alarm Clock",c:"gadgets",e:"⏰",q:"modern digital alarm clock"},
+{n:"Smart Plug",c:"gadgets",e:"🔌",q:"wifi smart plug"},
+{n:"Portable SSD Drive",c:"gadgets",e:"💾",q:"portable external SSD drive"},
+{n:"Digital Photo Frame",c:"gadgets",e:"🖼️",q:"digital photo frame wifi"},
+{n:"Noise Cancelling Headphones",c:"gadgets",e:"🎧",q:"noise cancelling wireless headphones"},
+{n:"Car Phone Holder",c:"gadgets",e:"🚗",q:"magnetic car phone holder"},
+{n:"Dash Camera",c:"gadgets",e:"🚘",q:"car dash camera"},
+{n:"Smart Home Camera",c:"gadgets",e:"📹",q:"indoor smart home security camera"},
+{n:"Portable Laptop Charger",c:"gadgets",e:"🔌",q:"USB C laptop power bank"},
+{n:"E Reader",c:"gadgets",e:"📖",q:"ebook reader"},
+{n:"Fitness Tracker",c:"gadgets",e:"🏃",q:"fitness activity tracker"},
+{n:"Portable Bluetooth Keyboard",c:"gadgets",e:"⌨️",q:"portable bluetooth keyboard"}
+];
+
+const categoryNames = {
+  home:"Home & Living",
+  style:"Style & Accessories",
+  beauty:"Beauty & Care",
+  gadgets:"Gadgets"
+};
+
+let currentFilter = "all";
+let currentLanguage = "en";
+
+const productsElement = document.getElementById("products");
+const searchElement = document.getElementById("search");
+
+function amazonLink(query){
+  return "https://www.amazon.de/s?k=" +
+    encodeURIComponent(query) +
+    "&tag=" + encodeURIComponent(AMAZON_TAG);
+}
+
+function renderProducts(){
+  const term = searchElement.value.trim().toLowerCase();
+
+  const filtered = products.filter(product=>{
+    const matchesCategory =
+      currentFilter === "all" || product.c === currentFilter;
+
+    const matchesSearch =
+      product.n.toLowerCase().includes(term) ||
+      product.q.toLowerCase().includes(term) ||
+      categoryNames[product.c].toLowerCase().includes(term);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  productsElement.innerHTML = "";
+
+  if(filtered.length === 0){
+    productsElement.innerHTML =
+      '<div class="no-results">' +
+      translations[currentLanguage].noResults +
+      '</div>';
+  }else{
+    const fragment = document.createDocumentFragment();
+
+    filtered.forEach(product=>{
+      const card = document.createElement("article");
+      card.className = "product";
+
+      const art = document.createElement("div");
+      art.className = "product-art";
+      art.setAttribute("aria-hidden","true");
+      art.textContent = product.e;
+
+      const info = document.createElement("div");
+      info.className = "product-info";
+
+      const category = document.createElement("div");
+      category.className = "category-label";
+      category.textContent = categoryNames[product.c];
+
+      const title = document.createElement("h3");
+      title.textContent = product.n;
+
+      const link = document.createElement("a");
+      link.className = "amazon-button";
+      link.href = amazonLink(product.q);
+      link.target = "_blank";
+      link.rel = "sponsored nofollow noopener noreferrer";
+      link.textContent = translations[currentLanguage].view;
+
+      info.append(category,title,link);
+      card.append(art,info);
+      fragment.appendChild(card);
+    });
+
+    productsElement.appendChild(fragment);
+  }
+
+  document.getElementById("productCount").textContent =
+    filtered.length + " / " + products.length + " products";
+}
+
+function setLanguage(language){
+  currentLanguage = translations[language] ? language : "en";
+  const t = translations[currentLanguage];
+
+  document.documentElement.lang = currentLanguage;
+  document.getElementById("heroTitle").textContent = t.heroTitle;
+  document.getElementById("heroText").textContent = t.heroText;
+  document.getElementById("collectionTitle").textContent = t.collectionTitle;
+  document.getElementById("collectionText").textContent = t.collectionText;
+
+  document.getElementById("allBtn").textContent = t.all;
+  document.getElementById("homeBtn").textContent = t.home;
+  document.getElementById("styleBtn").textContent = t.style;
+  document.getElementById("beautyBtn").textContent = t.beauty;
+  document.getElementById("gadgetsBtn").textContent = t.gadgets;
+
+  searchElement.placeholder = t.search;
+
+  document.getElementById("disclosure").innerHTML =
+    "<strong>Affiliate Disclosure:</strong> " + t.disclosure;
+
+  document.getElementById("footerText").textContent = t.footer;
+
+  renderProducts();
+}
+
+document.querySelectorAll(".filter").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".filter").forEach(item=>{
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    currentFilter = button.dataset.filter;
+    renderProducts();
+  });
+});
+
+searchElement.addEventListener("input",renderProducts);
+
+document.getElementById("language").addEventListener("change",event=>{
+  setLanguage(event.target.value);
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+setLanguage("en");
+
+</script>
+</body>
+</html>
