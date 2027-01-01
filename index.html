@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183c32">
+<meta name="google-site-verification" content="rN2tGmrjQVFS9TI28cCgrzyvbB3fB_tATtfb4al8fOk">
+<meta name="description" content="EUROSTYLE — selected products for home, style, beauty and technology across Europe.">
+<title>EUROSTYLE | Discover the Best of Europe</title>
+<style>
+:root{--green:#183c32;--gold:#c5a66a;--cream:#f7f4ed;--ink:#26352e;--muted:#6e786f;--line:#e7e0d3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:var(--green);color:#fff;text-align:center;padding:32px 16px 28px;border-bottom:3px solid var(--gold)}
+header h1{font:700 clamp(30px,7vw,44px) Georgia,serif;letter-spacing:5px;margin:0}
+header p{color:#e5d5b2;letter-spacing:2px;font-size:11px;margin:10px 0 0}
+main{max-width:1240px;margin:auto;padding:26px 16px 48px}
+.intro{text-align:center;max-width:760px;margin:0 auto 22px;color:var(--muted);line-height:1.65}
+.toolbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.toolbar input,.toolbar select{font-size:15px;padding:12px 14px;border:1px solid #d8d0c1;border-radius:7px;background:#fff;color:var(--ink)}
+.toolbar input{width:min(100%,390px)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.filters button{border:1px solid var(--gold);background:#fff;color:var(--green);padding:10px 15px;border-radius:22px;cursor:pointer}
+.filters button.active,.filters button:hover{background:var(--green);color:#fff}
+.count{text-align:center;color:var(--muted);font-size:13px;margin:0 0 17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 3px 12px #26352e0a}
+.photo{height:170px;width:100%;object-fit:cover;background:#e9e5db}
+.info{padding:14px;display:flex;flex-direction:column;flex:1}
+.cat{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:#927b4d}
+.name{font:700 17px/1.35 Georgia,serif;margin:8px 0}
+.desc{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 14px}
+.note{font-size:11px;line-height:1.4;color:var(--muted);margin:0 0 12px}
+.buy{display:block;text-align:center;background:var(--green);color:white;text-decoration:none;padding:11px;border-radius:5px;font-size:13px;margin-top:auto}
+.buy:hover{background:var(--gold);color:#182d23}
+footer{text-align:center;color:var(--muted);font-size:12px;line-height:1.7;padding:25px 12px;border-top:1px solid var(--line);margin-top:34px}
+.lang{min-width:135px}
+@media(max-width:520px){
+header{padding:27px 12px 23px}
+header h1{letter-spacing:3px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.photo{height:125px}
+.info{padding:10px}
+.name{font-size:14px}
+.desc{font-size:12px}
+.note{font-size:10px}
+.buy{font-size:11px;padding:10px}
+.filters button{font-size:12px;padding:9px 11px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>EUROSTYLE</h1>
+<p id="tagline">DISCOVER THE BEST OF EUROPE</p>
+</header>
+
+<main>
+<p class="intro" id="intro"></p>
+
+<div class="toolbar">
+<input id="search" type="search" aria-label="Search products">
+<select id="sort" aria-label="Sort products">
+<option value="default">Featured order</option>
+<option value="az">Name A–Z</option>
+</select>
+<select id="language" class="lang" aria-label="Language">
+<option value="en">English</option>
+<option value="pl">Polski</option>
+<option value="de">Deutsch</option>
+<option value="fr">Français</option>
+<option value="it">Italiano</option>
+<option value="es">Español</option>
+<option value="nl">Nederlands</option>
+</select>
+</div>
+
+<nav class="filters" id="filters">
+<button class="active" data-cat="all" id="filter-all"></button>
+<button data-cat="home" id="filter-home"></button>
+<button data-cat="style" id="filter-style"></button>
+<button data-cat="beauty" id="filter-beauty"></button>
+<button data-cat="gadgets" id="filter-gadgets"></button>
+</nav>
+
+<p class="count" id="count">100 products</p>
+<section class="grid" id="grid" aria-live="polite"></section>
+<footer id="disclosure"></footer>
+</main>
+
+<script>
+'use strict';
+
+const AMAZON_TAG='eurostyle21-21';
+
+const products=[
+["De'Longhi EcoDecalk","home","Odkamieniacz do ekspresów automatycznych."],
+["Stanley Quencher H2.0","home","Kubek termiczny wielokrotnego użytku."],
+["JURA Claris Smart+","home","Filtr do ekspresów JURA."],
+["Philips Fabric Shaver","home","Golarka do tkanin i ubrań."],
+["Cosori Air Fryer","home","Frytkownica beztłuszczowa do codziennego gotowania."],
+["Ninja Foodi Dual Zone","home","Frytkownica z dwiema niezależnymi strefami."],
+["Philips Series 2200","home","Automatyczny ekspres do kawy."],
+["Levoit Core 300S","home","Oczyszczacz powietrza do domu."],
+["Roborock Qrevo S Pro","home","Robot sprzątający z funkcją mopowania."],
+["Dreame Robot Vacuum","home","Robot odkurzający do domu."],
+["Bedsure Fitted Sheet","home","Prześcieradło z gumką."],
+["Utopia Bedding Sheet Set","home","Komplet pościeli do sypialni."],
+["Reisenthel Carrybag","home","Składany koszyk na zakupy."],
+["Mepal Ellipse Lunch Pot","home","Pojemnik na lunch i przekąski."],
+["EMSA Travel Mug","home","Kubek termiczny na wynos."],
+["Philips AquaClean Filter","home","Filtr do wybranych ekspresów Philips."],
+["Swiffer Duster Refills","home","Wkłady do miotełki do kurzu."],
+["Bosch Cordless Vacuum","home","Bezprzewodowy odkurzacz domowy."],
+["Ninja Blender","home","Blender do koktajli i przygotowywania potraw."],
+["Tefal Non-Stick Pan","home","Patelnia z powłoką nieprzywierającą."],
+["WMF Kitchen Utensils","home","Zestaw akcesoriów kuchennych."],
+["Brita Water Filter Jug","home","Dzbanek filtrujący wodę."],
+["Joseph Joseph Organizer","home","Organizer do kuchni i domu."],
+["Beurer Air Humidifier","home","Nawilżacz powietrza."],
+["Vileda Turbo Mop","home","Zestaw mopujący do podłóg."],
+
+["Calvin Klein Men's Boxer Pack","style","Zestaw męskiej bielizny."],
+["Dedoles Colourful Socks","style","Kolorowe skarpetki na co dzień."],
+["adidas Cushioned Crew Socks","style","Skarpetki sportowe w zestawie."],
+["adidas Adilette Slides","style","Lekkie klapki na co dzień."],
+["Levi's 501 Jeans","style","Klasyczne jeansy o prostym kroju."],
+["Nike Air Force 1","style","Klasyczne sneakersy miejskie."],
+["New Balance 574","style","Sneakersy do codziennych stylizacji."],
+["Casio Vintage Watch","style","Zegarek w klasycznym stylu retro."],
+["Ray-Ban Aviator","style","Okulary przeciwsłoneczne Aviator."],
+["Hugo Boss Men's Belt","style","Skórzany pasek męski."],
+["Eastpak Padded Backpack","style","Plecak miejski do szkoły i pracy."],
+["Samsonite Cabin Suitcase","style","Walizka kabinowa podróżna."],
+["Guess Shoulder Bag","style","Torebka na ramię."],
+["Fossil Women's Watch","style","Damski zegarek na co dzień."],
+["Under Armour Sports Shirt","style","Koszulka sportowa."],
+["The North Face Backpack","style","Plecak turystyczny i miejski."],
+["Puma Sports Bag","style","Torba sportowa."],
+["Skechers Walking Shoes","style","Buty do chodzenia na co dzień."],
+["Vans Old Skool","style","Klasyczne buty skate."],
+["Lacoste Polo Shirt","style","Koszulka polo."],
+["Fjallraven Kanken","style","Plecak Kånken."],
+["Tommy Hilfiger Wallet","style","Portfel na karty i gotówkę."],
+["Puma Essentials T-Shirt","style","Koszulka bawełniana."],
+["Nike Everyday Socks","style","Skarpetki sportowe w zestawie."],
+["Adidas Training Leggings","style","Legginsy treningowe."],
+
+["Oral-B iO Replacement Heads","beauty","Końcówki wymienne do szczoteczek Oral-B iO."],
+["Philips OneBlade 360","beauty","Golarka i trymer do stylizacji zarostu."],
+["Maybelline Sky High Mascara","beauty","Tusz do rzęs wydłużający i podkreślający."],
+["BIODANCE Sea Kelp Mask","beauty","Maska pielęgnacyjna do twarzy."],
+["The Ordinary Niacinamide 10%","beauty","Serum do pielęgnacji skóry."],
+["Rituals Sakura Gift Set","beauty","Zestaw kosmetyków i produktów do kąpieli."],
+["Lattafa Khamrah Mira","beauty","Woda perfumowana marki Lattafa."],
+["Philips Sonicare Brush Heads","beauty","Końcówki do szczoteczek Sonicare."],
+["Braun Silk-expert Pro 5","beauty","Urządzenie IPL do depilacji."],
+["Beurer MG 99 Massage Gun","beauty","Pistolet do masażu mięśni."],
+["NIVEA Soft Cream","beauty","Krem nawilżający do twarzy i ciała."],
+["CeraVe Moisturising Cream","beauty","Krem nawilżający do skóry."],
+["La Roche-Posay Cicaplast Baume","beauty","Balsam pielęgnujący skórę."],
+["L'Oreal Telescopic Mascara","beauty","Tusz do rzęs."],
+["Garnier Micellar Water","beauty","Płyn micelarny do demakijażu."],
+["COSRX Snail Mucin Essence","beauty","Esencja do pielęgnacji twarzy."],
+["NYX Butter Gloss","beauty","Błyszczyk do ust."],
+["Olaplex No.3 Hair Perfector","beauty","Kuracja do pielęgnacji włosów."],
+["Remington Hair Dryer","beauty","Suszarka do włosów."],
+["Dyson Airwrap","beauty","Multistyler do stylizacji włosów."],
+["Revlon One-Step Brush","beauty","Szczotko-suszarka do włosów."],
+["Gillette Fusion5 Razor","beauty","Maszynka do golenia."],
+["Oral-B iO Electric Toothbrush","beauty","Szczoteczka elektryczna."],
+["Philips Lumea IPL","beauty","Urządzenie IPL do depilacji."],
+["Sol de Janeiro Bum Bum Cream","beauty","Krem do pielęgnacji ciała."],
+
+["Apple AirPods Pro 3","gadgets","Bezprzewodowe słuchawki z redukcją hałasu."],
+["PlayStation 5 Pro","gadgets","Konsola do gier PlayStation 5 Pro."],
+["Nintendo Switch 2","gadgets","Przenośna i stacjonarna konsola Nintendo."],
+["Apple iPad A16","gadgets","Tablet Apple do pracy i rozrywki."],
+["Apple MacBook Air 15","gadgets","Laptop Apple z ekranem 15 cali."],
+["Apple iPhone 17","gadgets","Smartfon Apple."],
+["Samsung Galaxy Smartphone","gadgets","Smartfon Samsung Galaxy."],
+["Xiaomi Redmi Note","gadgets","Smartfon z serii Redmi Note."],
+["Xiaomi TV F Pro 75","gadgets","Telewizor 75 cali."],
+["Samsung OLED TV","gadgets","Telewizor OLED Samsung."],
+["Acer 24-inch Monitor","gadgets","Monitor komputerowy 24 cale."],
+["Samsung 9100 PRO SSD","gadgets","Dysk SSD NVMe."],
+["Corsair Vengeance LPX 32GB","gadgets","Pamięć RAM DDR4 32 GB."],
+["ASUS Radeon RX 9070 XT","gadgets","Karta graficzna do komputera."],
+["TP-Link Tapo C200","gadgets","Kamera do monitoringu domowego."],
+["Garmin Fitness Watch","gadgets","Zegarek sportowy GPS."],
+["Apple Watch","gadgets","Smartwatch Apple."],
+["Mini Projector","gadgets","Projektor multimedialny."],
+["Logitech MX Master Mouse","gadgets","Mysz bezprzewodowa do pracy."],
+["Anker Power Bank","gadgets","Powerbank do urządzeń mobilnych."],
+["JBL Bluetooth Speaker","gadgets","Przenośny głośnik Bluetooth."],
+["Kindle Paperwhite","gadgets","Czytnik e-booków."],
+["Samsung Galaxy Buds","gadgets","Bezprzewodowe słuchawki Samsung."],
+["HP Printer Cartridge","gadgets","Wkład atramentowy do drukarki HP."],
+["Sony WH-1000XM Headphones","gadgets","Słuchawki bezprzewodowe z ANC."]
+];
+
+const translations={
+en:{
+tag:"DISCOVER THE BEST OF EUROPE",
+intro:"Carefully selected inspiration for your home, style, beauty and technology. Check the seller’s offer before buying.",
+search:"Search products…",all:"All products",home:"Home & Living",style:"Style & Accessories",beauty:"Beauty & Care",gadgets:"Gadgets",
+default:"Featured order",az:"Name A–Z",count:"products",check:"Check on Amazon",
+note:"Illustrative category photo. Check current price, availability, variant and delivery on Amazon.",
+disclosure:"EUROSTYLE may earn a commission from qualifying purchases made through affiliate links. Product images are illustrative category images, not exact product photos. Prices are not displayed because live prices are not available on this site."
+},
+pl:{
+tag:"ODKRYJ TO, CO NAJLEPSZE W EUROPIE",
+intro:"Starannie wybrane inspiracje do domu, stylu, pielęgnacji i technologii. Sprawdź ofertę sprzedawcy przed zakupem.",
+search:"Szukaj produktów…",all:"Wszystkie produkty",home:"Dom i wnętrza",style:"Styl i akcesoria",beauty:"Uroda i pielęgnacja",gadgets:"Gadżety",
+default:"Domyślna kolejność",az:"Nazwa A–Z",count:"produktów",check:"Sprawdź na Amazon",
+note:"Zdjęcie kategorii ma charakter ilustracyjny. Sprawdź aktualną cenę, dostępność, wariant i dostawę na Amazon.",
+disclosure:"EUROSTYLE może otrzymywać prowizję od kwalifikujących się zakupów dokonanych przez linki partnerskie. Zdjęcia są ilustracyjne i nie przedstawiają dokładnych zdjęć produktów. Ceny nie są wyświetlane, ponieważ strona nie pobiera cen na żywo."
+},
+de:{
+tag:"ENTDECKE DAS BESTE AUS EUROPA",
+intro:"Sorgfältig ausgewählte Inspiration für Wohnen, Stil, Pflege und Technik. Prüfe vor dem Kauf das Angebot des Verkäufers.",
+search:"Produkte suchen…",all:"Alle Produkte",home:"Wohnen",style:"Stil & Accessoires",beauty:"Beauty & Pflege",gadgets:"Technik",
+default:"Empfohlene Reihenfolge",az:"Name A–Z",count:"Produkte",check:"Auf Amazon ansehen",
+note:"Das Kategoriebild dient nur zur Illustration. Aktuellen Preis, Verfügbarkeit, Variante und Lieferung auf Amazon prüfen.",
+disclosure:"EUROSTYLE kann für qualifizierte Käufe über Partnerlinks eine Provision erhalten. Die Bilder sind illustrative Kategorieaufnahmen und keine exakten Produktfotos. Preise werden nicht angezeigt, da keine Live-Preise abgerufen werden."
+},
+fr:{
+tag:"DÉCOUVREZ LE MEILLEUR DE L’EUROPE",
+intro:"Une sélection soignée pour la maison, le style, la beauté et la technologie. Vérifiez l’offre du vendeur avant l’achat.",
+search:"Rechercher des produits…",all:"Tous les produits",home:"Maison",style:"Style et accessoires",beauty:"Beauté et soins",gadgets:"Gadgets",
+default:"Ordre recommandé",az:"Nom A–Z",count:"produits",check:"Voir sur Amazon",
+note:"Image de catégorie illustrative. Vérifiez le prix, la disponibilité, la variante et la livraison sur Amazon.",
+disclosure:"EUROSTYLE peut recevoir une commission sur les achats éligibles effectués via ses liens partenaires. Les images illustrent les catégories et ne sont pas des photos exactes des produits. Les prix ne sont pas affichés car aucun prix en direct n’est récupéré."
+},
+it:{
+tag:"SCOPRI IL MEGLIO D’EUROPA",
+intro:"Una selezione curata per casa, stile, bellezza e tecnologia. Controlla l’offerta del venditore prima dell’acquisto.",
+search:"Cerca prodotti…",all:"Tutti i prodotti",home:"Casa",style:"Stile e accessori",beauty:"Bellezza e cura",gadgets:"Gadget",
+default:"Ordine consigliato",az:"Nome A–Z",count:"prodotti",check:"Vedi su Amazon",
+note:"Immagine di categoria a scopo illustrativo. Verifica prezzo, disponibilità, variante e consegna su Amazon.",
+disclosure:"EUROSTYLE può ricevere una commissione sugli acquisti idonei effettuati tramite link affiliati. Le immagini sono illustrative e non rappresentano foto esatte dei prodotti. I prezzi non sono mostrati perché non vengono recuperati in tempo reale."
+},
+es:{
+tag:"DESCUBRE LO MEJOR DE EUROPA",
+intro:"Una selección cuidada para el hogar, el estilo, la belleza y la tecnología. Comprueba la oferta del vendedor antes de comprar.",
+search:"Buscar productos…",all:"Todos los productos",home:"Hogar",style:"Estilo y accesorios",beauty:"Belleza y cuidado",gadgets:"Gadgets",
+default:"Orden recomendado",az:"Nombre A–Z",count:"productos",check:"Ver en Amazon",
+note:"Imagen de categoría ilustrativa. Comprueba el precio, la disponibilidad, la variante y el envío en Amazon.",
+disclosure:"EUROSTYLE puede recibir una comisión por compras que cumplan los requisitos realizadas mediante enlaces de afiliado. Las imágenes son ilustrativas y no son fotos exactas de los productos. No se muestran precios porque no se consultan precios en directo."
+},
+nl:{
+tag:"ONTDEK HET BESTE VAN EUROPA",
+intro:"Zorgvuldig geselecteerde inspiratie voor wonen, stijl, verzorging en technologie. Controleer het aanbod van de verkoper vóór aankoop.",
+search:"Producten zoeken…",all:"Alle producten",home:"Wonen",style:"Stijl en accessoires",beauty:"Beauty en verzorging",gadgets:"Gadgets",
+default:"Aanbevolen volgorde",az:"Naam A–Z",count:"producten",check:"Bekijk op Amazon",
+note:"Illustratieve categoriefoto. Controleer de actuele prijs, beschikbaarheid, variant en levering op Amazon.",
+disclosure:"EUROSTYLE kan commissie ontvangen voor in aanmerking komende aankopen via partnerlinks. De afbeeldingen zijn illustratief en geen exacte productfoto’s. Er worden geen prijzen getoond omdat live prijzen niet worden opgehaald."
+}
+};
+
+const photos={
+home:"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=700&auto=format&fit=crop",
+style:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&auto=format&fit=crop",
+beauty:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700&auto=format&fit=crop",
+gadgets:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&auto=format&fit=crop"
+};
+
+let language="en";
+let active="all";
+
+const grid=document.getElementById("grid");
+const search=document.getElementById("search");
+const sort=document.getElementById("sort");
+
+function amazonUrl(name){
+return "https://www.amazon.de/s?k="+encodeURIComponent(name)+"&tag="+encodeURIComponent(AMAZON_TAG);
+}
+
+function applyLanguage(){
+const t=translations[language];
+document.documentElement.lang=language;
+document.getElementById("tagline").textContent=t.tag;
+document.getElementById("intro").textContent=t.intro;
+search.placeholder=t.search;
+document.getElementById("filter-all").textContent=t.all;
+
+for(const category of ["home","style","beauty","gadgets"]){
+document.getElementById("filter-"+category).textContent=t[category];
+}
+
+sort.options[0].textContent=t.default;
+sort.options[1].textContent=t.az;
+document.getElementById("disclosure").textContent=t.disclosure;
+render();
+}
+
+function render(){
+const t=translations[language];
+const q=search.value.trim().toLocaleLowerCase();
+
+let list=products.filter(product=>
+(active==="all"||product[1]===active)&&
+(!q||(product[0]+" "+product[2]).toLocaleLowerCase().includes(q))
+);
+
+if(sort.value==="az"){
+list.sort((a,b)=>a[0].localeCompare(b[0],language));
+}
+
+document.getElementById("count").textContent=list.length+" "+t.count;
+grid.replaceChildren();
+
+for(const product of list){
+const [name,category,descriptionText]=product;
+
+const card=document.createElement("article");
+card.className="card";
+
+const img=document.createElement("img");
+img.className="photo";
+img.loading="lazy";
+img.alt=t[category]+" — illustrative category image";
+img.src=photos[category];
+img.onerror=()=>img.remove();
+
+const info=document.createElement("div");
+info.className="info";
+
+const label=document.createElement("div");
+label.className="cat";
+label.textContent=t[category];
+
+const title=document.createElement("h2");
+title.className="name";
+title.textContent=name;
+
+const description=document.createElement("p");
+description.className="desc";
+description.textContent=descriptionText;
+
+const note=document.createElement("p");
+note.className="note";
+note.textContent=t.note;
+
+const link=document.createElement("a");
+link.className="buy";
+link.href=amazonUrl(name);
+link.target="_blank";
+link.rel="sponsored nofollow noopener";
+link.textContent=t.check;
+
+info.append(label,title,description,note,link);
+card.append(img,info);
+grid.append(card);
+}
+}
+
+document.getElementById("filters").addEventListener("click",event=>{
+const button=event.target.closest("button[data-cat]");
+if(!button)return;
+
+active=button.dataset.cat;
+
+document.querySelectorAll("#filters button").forEach(item=>{
+item.classList.toggle("active",item===button);
+});
+
+render();
+});
+
+search.addEventListener("input",render);
+sort.addEventListener("change",render);
+
+document.getElementById("language").addEventListener("change",event=>{
+language=event.target.value;
+applyLanguage();
+});
+
+applyLanguage();
+</script>
+</body>
+</html>
